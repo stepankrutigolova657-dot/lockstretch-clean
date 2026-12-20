@@ -1,5 +1,6 @@
 #import <UIKit/UIKit.h>
 #import <objc/runtime.h>
+#import <objc/message.h>
 
 static IMP orig_layoutSubviews = NULL;
 
@@ -8,7 +9,8 @@ static void new_layoutSubviews(id self, SEL _cmd) {
         ((void (*)(id, SEL))orig_layoutSubviews)(self, _cmd);
     }
     if ([self isKindOfClass:[UIView class]]) {
-        ((UIView *)self).transform = CGAffineTransformMakeScale(1.0, 1.2);
+        CGAffineTransform t = CGAffineTransformMakeScale(1.0f, 1.2f);
+        ((void (*)(id, SEL, CGAffineTransform))objc_msgSend)(self, @selector(setTransform:), t);
     }
 }
 
