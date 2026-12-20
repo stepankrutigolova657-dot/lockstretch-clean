@@ -1,0 +1,9 @@
+Package: com.local.lockstretch
+Name: lockstretch
+Version: 0.0.1
+Architecture: iphoneos-arm
+Description: Lockscreen clock tweak for iOS 9.3.5
+Maintainer: local
+Author: local
+Section: Tweaks
+Depends: mobilesubstrate
