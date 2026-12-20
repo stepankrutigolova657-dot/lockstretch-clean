@@ -6,5 +6,6 @@ include $(THEOS)/makefiles/common.mk
 TWEAK_NAME = lockstretch
 lockstretch_FILES = Tweak.xm
 lockstretch_FRAMEWORKS = UIKit
+lockstretch_LDFLAGS = -Wl,-undefined,dynamic_lookup
 
 include $(THEOS)/makefiles/tweak.mk
